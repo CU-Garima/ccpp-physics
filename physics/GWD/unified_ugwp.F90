@@ -40,7 +40,7 @@ module unified_ugwp
     use gwdps, only: gwdps_run
     use cires_ugwp_triggers
     use ugwp_driver_v0
-    use drag_suite, only: drag_suite_run, drag_suite_psl
+    use drag_suite, only: drag_suite_run       !, drag_suite_psl
 
     implicit none
 
@@ -507,26 +507,6 @@ contains
 
     if ( do_gsl_drag_ls_bl.or.do_gsl_drag_ss.or.do_gsl_drag_tofd ) then
 !
-    if (do_gwd_opt_psl) then
-       call drag_suite_psl(im,levs,dvdt,dudt,dtdt,uwnd1,vwnd1,       &
-                 tgrs,q1,kpbl,prsi,del,prsl,prslk,phii,phil,dtp,     &
-                 kdt,hprime,oc,oa4,clx,varss,oc1ss,oa4ss,            &
-                 ol4ss,theta,sigma,gamma,elvmax,dtaux2d_ms,          &
-                 dtauy2d_ms,dtaux2d_bl,dtauy2d_bl,dtaux2d_ss,        &
-                 dtauy2d_ss,dtaux2d_fd,dtauy2d_fd,dusfcg,            &
-                 dvsfcg,dusfc_ms,dvsfc_ms,dusfc_bl,dvsfc_bl,         &
-                 dusfc_ss,dvsfc_ss,dusfc_fd,dvsfc_fd,                &
-                 slmsk,br1,hpbl,vtype,con_g,con_cp,con_rd,con_rv,    &
-                 con_fvirt,con_pi,lonr,                              &
-                 cdmbgwd,alpha_fd,me,master,                         &
-                 lprnt,ipr,rdxzb,dx,gwd_opt,                         &
-                 do_gsl_drag_ls_bl,do_gsl_drag_ss,do_gsl_drag_tofd,  &
-                 psl_gwd_dx_factor,                                  &
-                 dtend, dtidx, index_of_process_orographic_gwd,      &
-                 index_of_temperature, index_of_x_wind,              &
-                 index_of_y_wind, ldiag3d, ldiag_ugwp,               &
-                 ugwp_seq_update, spp_wts_gwd, spp_gwd, errmsg, errflg)
-    else
        call drag_suite_run(im,levs,dvdt,dudt,dtdt,uwnd1,vwnd1,       &
                  tgrs,q1,kpbl,prsi,del,prsl,prslk,phii,phil,dtp,     &
                  kdt,hprime,oc,oa4,clx,varss,oc1ss,oa4ss,            &
@@ -544,7 +524,6 @@ contains
                  index_of_temperature, index_of_x_wind,              &
                  index_of_y_wind, ldiag3d, ldiag_ugwp,               &
                  ugwp_seq_update, spp_wts_gwd, spp_gwd, errmsg, errflg)
-    endif
 !
 ! put zeros due to xy GSL-drag style: dtaux2d_bl,dtauy2d_bl,dtaux2d_ss.......dusfc_ms,dvsfc_ms
 !
